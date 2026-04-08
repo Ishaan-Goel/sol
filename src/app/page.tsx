@@ -3,7 +3,7 @@
 import { InteractiveHoverButton } from '@/components/magicui/interactive-hover-button';
 import { AnimatedSubscribeButton } from '@/components/magicui/animated-subscribe-button';
 import { TextAnimate } from '@/components/magicui/text-animate';
-import { motion, useInView } from 'framer-motion';
+import { motion, useInView, useScroll, useTransform } from 'framer-motion';
 import { TextReveal } from '@/components/magicui/text-reveal';
 import { TrendingUp } from "lucide-react";
 import {
@@ -133,7 +133,7 @@ function DarkTooltip({ active, payload, label }: {
   return (
     <div
       style={{
-        background: 'rgba(17,17,24,0.97)',
+        background: '#111118',
         border: '1px solid rgba(255,140,0,0.25)',
         borderRadius: '10px',
         padding: '10px 14px',
@@ -150,7 +150,7 @@ function DarkTooltip({ active, payload, label }: {
 }
 
 const CHART_STYLE = {
-  background: 'rgba(17,17,24,0.9)',
+  background: '#111118',
   border: '1px solid rgba(255,140,0,0.15)',
   borderRadius: '16px',
   boxShadow: '0 8px 40px rgba(255,100,0,0.07)',
@@ -163,6 +163,14 @@ type ChartTab = 'global' | 'usa' | 'europe';
 
 export default function Home() {
   const [tab, setTab] = useState<ChartTab>('global');
+
+  const textSectionRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress: textScrollProgress } = useScroll({
+    target: textSectionRef,
+    offset: ['start start', 'end end'],
+  });
+  const bgParallaxY = useTransform(textScrollProgress, [0, 1], ['0%', '-30%']);
+  const bgScale = useTransform(textScrollProgress, [0, 1], [1.15, 1.0]);
 
   return (
     <div className="flex flex-col items-center min-h-screen px-4 sm:px-8 md:px-16 lg:px-32 xl:px-0 max-w-5xl mx-auto relative bg-[#0a0a0f] text-[#e2e8f0] pt-14">
@@ -287,15 +295,56 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── Text Reveal Section ── */}
-      <section id="text-reveal-section" className="w-full flex flex-col items-center text-center justify-start h-[300vh]">
-        <TextReveal className="title text-left">
-          {`It's SUPER hot outside. We know. But consider those who are especially vulnerable.`}
-        </TextReveal>
-      </section>
+      {/* ══════════════════════════════════════════════════════════════
+           BG WRAPPER — parallax image fades to black across the full
+           text-reveal → counter → stat cards → charts → narrative run
+           ══════════════════════════════════════════════════════════════ */}
+      <div ref={textSectionRef} className="relative w-full">
 
-      {/* ── Big Impact Number ── */}
-      <section className="w-full flex flex-col items-center justify-center text-center max-w-xl mx-auto -mt-[68rem] mb-0">
+        {/* Clipped parallax layer — image + long fade-to-black gradient */}
+        <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden>
+          <motion.div
+            style={{ y: bgParallaxY, scale: bgScale }}
+            className="absolute inset-0 w-full"
+          >
+            <img
+              src="/NDVIBackgroundimage.png"
+              alt=""
+              className="w-full object-cover"
+              style={{ height: '115%', minHeight: '115%', opacity: 0.22, filter: 'saturate(1.5) brightness(1.05)' }}
+            />
+          </motion.div>
+
+          {/* Smooth fade: image visible at top → fully black by chart section */}
+          <div
+            className="absolute inset-0"
+            style={{
+              background: [
+                'linear-gradient(to bottom,',
+                '  #0a0a0f 0%,',           /* solid before text reveal starts */
+                '  transparent 6%,',        /* image fades in */
+                '  transparent 42%,',       /* fully visible during scroll-text */
+                '  rgba(10,10,15,0.25) 54%,',/* gentle darkening near counter */
+                '  rgba(10,10,15,0.60) 65%,',/* stat cards — noticeably darker */
+                '  rgba(10,10,15,0.88) 76%,',/* charts — nearly black */
+                '  #0a0a0f 86%)',            /* fully black by narrative */
+              ].join(''),
+            }}
+          />
+        </div>
+
+        {/* ── Text Reveal ── */}
+        <section
+          id="text-reveal-section"
+          className="w-full flex flex-col items-center text-center justify-start h-[300vh] relative"
+        >
+          <TextReveal className="title text-left relative z-10">
+            {`Heat doesn't care where you live. But it hits harder in some places than others.`}
+          </TextReveal>
+        </section>
+
+        {/* ── Big Impact Number ── */}
+        <section className="w-full flex flex-col items-center justify-center text-center max-w-xl mx-auto -mt-[68rem] mb-0 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -321,10 +370,10 @@ export default function Home() {
             Source: Lancet Planetary Health · Our World in Data
           </p>
         </motion.div>
-      </section>
+        </section>
 
-      {/* ── Stat Cards ── */}
-      <section className="w-full grid grid-cols-2 sm:grid-cols-4 gap-3 mt-16 max-w-4xl mx-auto px-2">
+        {/* ── Stat Cards ── */}
+        <section className="w-full grid grid-cols-2 sm:grid-cols-4 gap-3 mt-16 max-w-4xl mx-auto px-2 relative z-10">
         {[
           {
             value: 546000,
@@ -362,7 +411,7 @@ export default function Home() {
             viewport={{ once: true, margin: '-60px' }}
             transition={{ duration: 0.7 }}
             style={{
-              background: 'rgba(17,17,24,0.9)',
+              background: '#111118',
               border: '1px solid rgba(255,140,0,0.15)',
               borderRadius: '14px',
               padding: '16px',
@@ -381,11 +430,11 @@ export default function Home() {
         ))}
       </section>
 
-      {/* ── Chart Section ── */}
-      <section className="w-full flex flex-col items-center justify-center mt-16 max-w-4xl mx-auto px-2">
+        {/* ── Chart Section ── */}
+        <section className="w-full flex flex-col items-center justify-center mt-16 max-w-4xl mx-auto px-2 relative z-10">
 
         {/* Tab bar */}
-        <div className="flex gap-2 mb-6 p-1 rounded-full" style={{ background: 'rgba(17,17,24,0.9)', border: '1px solid rgba(255,140,0,0.12)' }}>
+        <div className="flex gap-2 mb-6 p-1 rounded-full" style={{ background: '#111118', border: '1px solid rgba(255,140,0,0.12)' }}>
           {(['global', 'usa', 'europe'] as ChartTab[]).map((t) => (
             <button
               key={t}
@@ -450,7 +499,7 @@ export default function Home() {
                   <div
                     key={label}
                     style={{
-                      background: 'rgba(17,17,24,0.9)',
+                      background: '#111118',
                       border: `1px solid ${color}22`,
                       borderLeft: `3px solid ${color}`,
                       borderRadius: '10px',
@@ -505,7 +554,7 @@ export default function Home() {
                   <div
                     key={label}
                     style={{
-                      background: 'rgba(17,17,24,0.9)',
+                      background: '#111118',
                       border: `1px solid ${color}22`,
                       borderLeft: `3px solid ${color}`,
                       borderRadius: '10px',
@@ -565,7 +614,7 @@ export default function Home() {
                   <div
                     key={label}
                     style={{
-                      background: 'rgba(17,17,24,0.9)',
+                      background: '#111118',
                       border: `1px solid ${color}22`,
                       borderLeft: `3px solid ${color}`,
                       borderRadius: '10px',
@@ -588,8 +637,8 @@ export default function Home() {
         </p>
       </section>
 
-      {/* ── Narrative bridge ── */}
-      <section className="w-full max-w-2xl mx-auto mt-20 mb-4 px-2">
+        {/* ── Narrative bridge ── */}
+        <section className="w-full max-w-2xl mx-auto mt-20 mb-4 px-2 relative z-10">
         <motion.p
           className="text-base text-[#94a3b8] text-center leading-relaxed"
           initial={{ opacity: 0 }}
@@ -605,7 +654,9 @@ export default function Home() {
             CalSpots exists to give communities the tools to fight back.
           </span>
         </motion.p>
-      </section>
+        </section>
+
+      </div>{/* ── end BG WRAPPER ── */}
 
       {/* ── CTA Section ── */}
       <section className="w-full flex flex-col items-center justify-center mt-24 mb-16 max-w-lg mx-auto gap-6">
