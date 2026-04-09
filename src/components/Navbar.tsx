@@ -8,6 +8,7 @@ export function Navbar() {
   const pathname = usePathname();
 
   const links = [
+    { href: '/', label: 'Home' },
     { href: '/about', label: 'About' },
     { href: '/prd', label: 'PRD' },
     { href: '/visualize', label: 'Visualize →' },
@@ -24,20 +25,20 @@ export function Navbar() {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'space-between',
-        padding: '0 2rem',
-        height: '56px',
-        background: 'rgba(10, 10, 15, 0.88)',
-        backdropFilter: 'blur(14px)',
-        borderBottom: '1px solid rgba(255, 140, 0, 0.13)',
+        padding: '32px 48px',
+        background: 'transparent',
+        pointerEvents: 'none',
       }}
     >
-      <Link href="/" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '8px' }}>
+      <Link href="/" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '8px', pointerEvents: 'auto' }}>
         <CaliforniaLogo size={22} />
         <span
           style={{
-            fontFamily: 'NeueHaasDisplay, sans-serif',
-            fontSize: '18px',
+            fontFamily: "'Space Grotesk', sans-serif",
+            fontSize: '14px',
             fontWeight: 700,
+            letterSpacing: '5px',
+            textTransform: 'uppercase',
             background: 'linear-gradient(90deg, #FFD700 0%, #FF8C00 55%, #FF4500 100%)',
             WebkitBackgroundClip: 'text',
             WebkitTextFillColor: 'transparent',
@@ -48,30 +49,31 @@ export function Navbar() {
         </span>
       </Link>
 
-      <div style={{ display: 'flex', gap: '4px', alignItems: 'center' }}>
+      <ul style={{ display: 'flex', gap: 40, listStyle: 'none', margin: 0, padding: 0, pointerEvents: 'auto' }}>
         {links.map(({ href, label }) => {
           const isActive = pathname === href || (href !== '/' && pathname.startsWith(href));
           return (
-            <Link
-              key={href}
-              href={href}
-              style={{
-                textDecoration: 'none',
-                padding: '6px 16px',
-                borderRadius: '100px',
-                fontSize: '13px',
-                fontWeight: 600,
-                color: isActive ? '#FF8C00' : '#94a3b8',
-                background: isActive ? 'rgba(255, 140, 0, 0.1)' : 'transparent',
-                border: `1px solid ${isActive ? 'rgba(255,140,0,0.3)' : 'transparent'}`,
-                transition: 'all 0.15s',
-              }}
-            >
-              {label}
-            </Link>
+            <li key={href}>
+              <Link
+                href={href}
+                style={{
+                  textDecoration: 'none',
+                  fontFamily: "'Space Grotesk', sans-serif",
+                  fontWeight: 700,
+                  fontSize: '12px',
+                  letterSpacing: '3px',
+                  textTransform: 'uppercase',
+                  color: isActive ? '#FF8C00' : '#fff',
+                  opacity: isActive ? 1 : 0.35,
+                  transition: 'opacity 0.3s, color 0.3s',
+                }}
+              >
+                {label}
+              </Link>
+            </li>
           );
         })}
-      </div>
+      </ul>
     </nav>
   );
 }

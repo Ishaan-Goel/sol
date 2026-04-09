@@ -1,4 +1,9 @@
 @import "tailwindcss";
+
+body {
+  background: #0a0a0f;
+  font-family: 'Space Grotesk', sans-serif;
+}
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));

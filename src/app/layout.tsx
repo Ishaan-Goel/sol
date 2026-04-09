@@ -26,6 +26,20 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark">
       <head>
+        {/* Importmap must be first so dynamically-injected module scripts can resolve bare specifiers */}
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500&display=swap" rel="stylesheet" />
+        <script type="importmap" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+          imports: {
+            "three":           "https://cdn.jsdelivr.net/npm/three@0.183.2/build/three.webgpu.js",
+            "three/webgpu":    "https://cdn.jsdelivr.net/npm/three@0.183.2/build/three.webgpu.js",
+            "three/tsl":       "https://cdn.jsdelivr.net/npm/three@0.183.2/build/three.tsl.js",
+            "three/addons/":   "https://cdn.jsdelivr.net/npm/three@0.183.2/examples/jsm/",
+            "stats-gl":        "https://cdn.jsdelivr.net/npm/stats-gl@4.0.2/dist/main.js",
+            "lil-gui":         "https://cdn.jsdelivr.net/npm/lil-gui@0.21.0/dist/lil-gui.esm.js"
+          }
+        })}} />
         <meta property="og:title" content="CalSpots" />
         <meta property="og:description" content="Explore California's heat vulnerability hotspots through interactive 3D mapping, live weather, and climate projections!" />
         <meta property="og:image" content="/ogimage.png" />
