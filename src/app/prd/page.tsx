@@ -205,7 +205,7 @@ export default function PRDPage() {
                 backgroundClip: 'text',
               }}
             >
-              CalSpots — Product Requirements Document
+              Sol — Product Requirements Document
             </h1>
             <p className="text-[#94a3b8] text-base">
               An AI-powered urban heat vulnerability mapping platform for California, combining
@@ -217,7 +217,7 @@ export default function PRDPage() {
           <Section id="overview" title="Overview">
             <Card className="mb-4">
               <p className="text-[#94a3b8] text-sm leading-relaxed">
-                CalSpots identifies neighborhoods across California that are most at risk from
+                Sol identifies neighborhoods across California that are most at risk from
                 extreme heat events. It combines three satellite-derived features — NDVI
                 (vegetation), LST (land surface temperature), and building footprint density —
                 into a Random Forest model that outputs a normalized heat-vulnerability score for
@@ -285,7 +285,7 @@ export default function PRDPage() {
           <Section id="solution" title="Solution">
             <Card>
               <p className="text-sm text-[#94a3b8] mb-4">
-                CalSpots is a full-stack Next.js application that:
+                Sol is a full-stack Next.js application that:
               </p>
               <ol className="space-y-3 text-sm text-[#94a3b8] list-none">
                 {[
@@ -389,7 +389,7 @@ export default function PRDPage() {
           <Section id="architecture" title="Architecture">
             <Card className="mb-4">
               <p className="text-sm text-[#94a3b8] mb-4">
-                CalSpots is a monolithic Next.js 15 application with App Router. All data
+                Sol is a monolithic Next.js 15 application with App Router. All data
                 processing, API routes, and frontend live in a single repo.
               </p>
               <CodeBlock>{`

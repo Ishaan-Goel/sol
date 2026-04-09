@@ -109,7 +109,7 @@ export default function AboutPage() {
           transition={{ duration: 0.8, delay: 0.3 }}
         >
           We put on our thinking caps and built a machine learning model that accurately showcases
-          "CalSpots" in California based on vegetation and urban island heat influencing factors.
+          "Sol" in California based on vegetation and urban island heat influencing factors.
         </motion.p>
         <motion.p
           className="text-base text-[#94a3b8] max-w-xl"

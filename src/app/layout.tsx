@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "CalSpots",
+  title: "Sol",
   description: "ML-powered heat vulnerability mapping for California — real-time weather, climate projections, and 3D visualization",
 };
 
@@ -40,12 +40,12 @@ export default function RootLayout({
             "lil-gui":         "https://cdn.jsdelivr.net/npm/lil-gui@0.21.0/dist/lil-gui.esm.js"
           }
         })}} />
-        <meta property="og:title" content="CalSpots" />
+        <meta property="og:title" content="Sol" />
         <meta property="og:description" content="Explore California's heat vulnerability hotspots through interactive 3D mapping, live weather, and climate projections!" />
         <meta property="og:image" content="/ogimage.png" />
         <meta property="og:type" content="website" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="CalSpots" />
+        <meta name="twitter:title" content="Sol" />
         <meta name="twitter:description" content="Explore California's heat vulnerability hotspots through interactive 3D mapping, live weather, and climate projections!" />
         <meta name="twitter:image" content="/ogimage.png" />
       </head>

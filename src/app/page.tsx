@@ -261,14 +261,14 @@ export default function Home() {
           <div style={{
             display: 'flex', alignItems: 'center', justifyContent: 'center',
             gap: 10, marginBottom: 16,
-            fontFamily: "'Space Grotesk', sans-serif", fontSize: 11, fontWeight: 700,
+            fontFamily: "'Space Grotesk', sans-serif", fontSize: 15, fontWeight: 700,
             letterSpacing: '6px', textTransform: 'uppercase',
             background: 'linear-gradient(135deg, #FFD700, #FF8C00)',
             WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent',
             backgroundClip: 'text', opacity: 0.9,
           }}>
             <CaliforniaLogo size={20} />
-            CalSpots
+            Sol
           </div>
 
           {/* Main headline */}
@@ -367,12 +367,12 @@ export default function Home() {
             writingMode: 'vertical-rl', textOrientation: 'mixed',
             transform: 'rotate(180deg)',
             fontFamily: "'Space Grotesk', sans-serif", fontWeight: 700,
-            fontSize: 9, letterSpacing: '5px', textTransform: 'uppercase',
+            fontSize: 11, letterSpacing: '5px', textTransform: 'uppercase',
             color: '#fff', opacity: 0.2,
             display: 'flex', alignItems: 'center', gap: 14,
           }}>
             <span style={{ display: 'block', width: 1, height: 40, background: '#FF8C00', opacity: 0.6, flexShrink: 0 }} />
-            Heat Vulnerability — CalSpots
+            Heat Vulnerability — Sol
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
             {[
@@ -709,7 +709,7 @@ export default function Home() {
             disproportionately at risk, and heatwaves are now the deadliest extreme weather event
             in many countries.{' '}
             <span style={{ color: '#FF8C00', fontWeight: 600 }}>
-              CalSpots exists to give communities the tools to fight back.
+              Sol exists to give communities the tools to fight back.
             </span>
           </motion.p>
         </section>

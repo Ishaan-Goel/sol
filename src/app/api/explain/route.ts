@@ -32,7 +32,7 @@ export async function POST(req: NextRequest) {
     const message = await client.messages.create({
       model: 'claude-haiku-4-5-20251001',
       max_tokens: 300,
-      system: 'You are a concise climate science explainer for CalSpots, a California heat vulnerability mapping platform. Give clear, actionable insights.',
+      system: 'You are a concise climate science explainer for Sol, a California heat vulnerability mapping platform. Give clear, actionable insights.',
       messages: [{ role: 'user', content: userMessage }],
     });
 

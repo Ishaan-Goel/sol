@@ -104,7 +104,7 @@ export function ExportTools({ data, viewState }: ExportToolsProps) {
 <!DOCTYPE html>
 <html>
 <head>
-  <title>CalSpots Heat Vulnerability Report</title>
+  <title>Sol Heat Vulnerability Report</title>
   <style>
     body { font-family: Arial, sans-serif; color: #111; padding: 32px; max-width: 800px; margin: 0 auto; }
     h1 { color: #c2410c; }
@@ -120,7 +120,7 @@ export function ExportTools({ data, viewState }: ExportToolsProps) {
   </style>
 </head>
 <body>
-  <h1>🔥 CalSpots — Heat Vulnerability Report</h1>
+  <h1>🔥 Sol — Heat Vulnerability Report</h1>
   <p>Generated: ${new Date().toLocaleString()}</p>
   <p>Map center: ${viewState.latitude.toFixed(4)}°N, ${viewState.longitude.toFixed(4)}°W · Zoom: ${viewState.zoom.toFixed(1)}</p>
   <div class="summary">
@@ -142,7 +142,7 @@ export function ExportTools({ data, viewState }: ExportToolsProps) {
         .join("")}
     </tbody>
   </table>
-  <p style="font-size:11px;color:#9ca3af;margin-top:24px">CalSpots · ML-powered heat vulnerability analysis for California · Data sources: Google Earth Engine NDVI/LST, Random Forest model</p>
+  <p style="font-size:11px;color:#9ca3af;margin-top:24px">Sol · ML-powered heat vulnerability analysis for California · Data sources: Google Earth Engine NDVI/LST, Random Forest model</p>
   <script>window.onload = () => window.print();</script>
 </body>
 </html>`;

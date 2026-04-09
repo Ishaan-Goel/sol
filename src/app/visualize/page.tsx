@@ -457,11 +457,11 @@ export default function Visualize() {
         <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexShrink: 0 }}>
           <CaliforniaLogo size={20} />
           <span style={{
-            fontWeight: 800, fontSize: 16,
+            fontWeight: 800, fontSize: 22,
             background: 'linear-gradient(90deg, #FFD700 0%, #FF8C00 55%, #FF4500 100%)',
             WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text',
           }}>
-            CalSpots
+            Sol
           </span>
         </div>
 
@@ -1045,10 +1045,10 @@ export default function Visualize() {
       }}>
         <CaliforniaLogo size={48} />
         <span style={{
-          fontSize: 28, fontWeight: 800,
+          fontSize: 38, fontWeight: 800,
           background: 'linear-gradient(90deg, #FFD700, #FF8C00, #FF4500)',
           WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent',
-        }}>CalSpots</span>
+        }}>Sol</span>
         <p style={{ color: '#64748b', fontSize: 14, textAlign: 'center', maxWidth: 280, margin: 0 }}>
           The 3D map visualization is best experienced on a larger screen.
         </p>

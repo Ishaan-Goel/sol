@@ -35,7 +35,7 @@ export function Navbar() {
         <span
           style={{
             fontFamily: "'Space Grotesk', sans-serif",
-            fontSize: '14px',
+            fontSize: '18px',
             fontWeight: 700,
             letterSpacing: '5px',
             textTransform: 'uppercase',
@@ -45,7 +45,7 @@ export function Navbar() {
             backgroundClip: 'text',
           }}
         >
-          CalSpots
+          Sol
         </span>
       </Link>
 
