@@ -1,8 +1,15 @@
-# CalSpots
+# Sol
+
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-calspots--sooty.vercel.app-black?style=for-the-badge&logo=vercel)](https://calspots-sooty.vercel.app/)
+![Next.js](https://img.shields.io/badge/Next.js-15-black?style=flat-square&logo=next.js)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-blue?style=flat-square&logo=typescript)
+![TailwindCSS](https://img.shields.io/badge/Tailwind-v4-38bdf8?style=flat-square&logo=tailwindcss)
+![Python](https://img.shields.io/badge/Python-ML%20Pipeline-3776ab?style=flat-square&logo=python)
+![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)
 
 **ML-powered urban heat vulnerability mapping for California.**
 
-CalSpots identifies neighborhoods most at risk from extreme heat by combining satellite-derived vegetation, temperature, and building density data into an interactive 3D heatmap — augmented with live weather, AQI, climate projections, and tree planting simulation.
+Sol identifies neighborhoods most at risk from extreme heat by combining satellite-derived vegetation, temperature, and building density data into an interactive 3D heatmap — augmented with live weather, AQI, climate projections, and tree planting simulation.
 
 ---
 
@@ -198,7 +205,7 @@ npm run dev
 ## Project Structure
 
 ```
-CalSpots/
+Sol/
 ├── src/
 │   ├── app/
 │   │   ├── page.tsx              # Landing page
